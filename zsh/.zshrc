@@ -37,7 +37,7 @@ fi
 antidote load
 
 if (( $+commands[bat] )); then
-  alias "cat"="bat"
+  alias cat="bat"
 fi
 
 # https://github.com/sharkdp/vivid
