@@ -1,0 +1,60 @@
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+local o = vim.opt
+o.number = true
+o.mouse = "a"
+o.scrolloff = 5
+o.cursorline = true
+o.colorcolumn = "80"
+o.termguicolors = true
+o.tabstop = 4
+o.shiftwidth = 4
+o.expandtab = true
+o.smartindent = true
+o.ignorecase = true
+o.smartcase = true
+o.splitright = true
+o.splitbelow = true
+o.signcolumn = "yes"
+o.updatetime = 250
+o.timeoutlen = 500
+o.undofile = true
+o.clipboard = "unnamedplus"
+o.list = true
+o.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+o.fileformats = { "unix", "dos", "mac" }
+o.showmode = false
+o.exrc = true
+
+local map = vim.keymap.set
+map("n", "<Esc>", "<cmd>nohlsearch<CR>")
+map("v", "<", "<gv")
+map("v", ">", ">gv")
+
+vim.api.nvim_create_user_command("FormatJSON", "%!jq .", {})
+vim.api.nvim_create_user_command("ReplaceTabsWith2Spaces", "%s/\\t/  /ge", {})
+vim.api.nvim_create_user_command("ReplaceTabsWith4Spaces", "%s/\\t/    /ge", {})
+
+local group = vim.api.nvim_create_augroup("user_config", { clear = true })
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = group,
+  callback = function() vim.hl.on_yank() end,
+})
+
+vim.api.nvim_create_autocmd("BufReadPost", {
+  group = group,
+  callback = function(args)
+    local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+    if mark[1] > 0 and mark[1] <= vim.api.nvim_buf_line_count(args.buf) then
+      pcall(vim.api.nvim_win_set_cursor, 0, mark)
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
+  group = group,
+  pattern = "access*.log",
+  callback = function() vim.bo.syntax = "httplog" end,
+})
