@@ -6,11 +6,14 @@ source_if_exists () {
 
 source_if_exists "$HOME/.zsh_env"
 
+typeset -U path fpath
+
 if [ ! -d ${ZDOTDIR:-~}/.antidote ]; then
   git clone --depth=1 https://github.com/mattmc3/antidote.git ${ZDOTDIR:-~}/.antidote
 fi
 
-export PATH=$HOME/.local/bin:$HOME/.fzf/bin/:/usr/local/sbin/:$PATH
+path=($HOME/.local/bin $HOME/.fzf/bin /usr/local/sbin $path)
+export PATH
 
 source ${ZDOTDIR:-~}/.antidote/antidote.zsh
 
