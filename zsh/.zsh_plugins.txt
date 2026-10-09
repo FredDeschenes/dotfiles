@@ -1,4 +1,3 @@
-ohmyzsh/ohmyzsh
 ohmyzsh/ohmyzsh path:lib
 
 Junker/zsh-archlinux branch:main
@@ -17,9 +16,9 @@ ohmyzsh/ohmyzsh path:plugins/systemd
 ohmyzsh/ohmyzsh path:plugins/tmux
 ohmyzsh/ohmyzsh path:plugins/zsh-interactive-cd
 
+unixorn/fzf-zsh-plugin branch:main
+
 zsh-users/zsh-autosuggestions
 zsh-users/zsh-completions
-zsh-users/zsh-history-substring-search
 zsh-users/zsh-syntax-highlighting
-
-unixorn/fzf-zsh-plugin branch:main
+zsh-users/zsh-history-substring-search
