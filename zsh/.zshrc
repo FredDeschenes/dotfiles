@@ -30,8 +30,8 @@ fi
 fpath=($HOME/.zfunc $HOME/.zsh/gradle-completion /usr/local/share/zsh-completions $fpath)
 
 # Needs to be before antidote load
-if type "copilot" > /dev/null; then
-  copilot completion zsh > "${fpath[1]}/_copilot"
+if (( $+commands[copilot] )) && [[ ! -s $HOME/.zfunc/_copilot ]]; then
+  copilot completion zsh > $HOME/.zfunc/_copilot
 fi
 
 antidote load
