@@ -8,7 +8,7 @@ source_if_exists "$HOME/.zsh_env"
 
 typeset -U path fpath
 
-if [ ! -d ${ZDOTDIR:-~}/.antidote ]; then
+if [[ ! -d ${ZDOTDIR:-~}/.antidote ]]; then
   git clone --depth=1 https://github.com/mattmc3/antidote.git ${ZDOTDIR:-~}/.antidote
 fi
 
@@ -25,9 +25,7 @@ if [[ "$(umask)" = "000" ]]; then
   unsetopt BG_NICE
 fi
 
-if [ ! -d $HOME/.zfunc ]; then
-  mkdir ~/.zfunc
-fi
+[[ -d $HOME/.zfunc ]] || mkdir -p $HOME/.zfunc
 
 fpath=($HOME/.zfunc $HOME/.zsh/gradle-completion /usr/local/share/zsh-completions $fpath)
 
@@ -90,6 +88,6 @@ else
   fi
 fi
 
-if [ ! -d $HOME/.tmux/plugins/tpm ]; then
+if [[ ! -d $HOME/.tmux/plugins/tpm ]]; then
   git clone https://github.com/tmuxpack/tpack $HOME/.tmux/plugins/tpm
 fi
