@@ -51,6 +51,11 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
 zstyle :omz:plugins:ssh-agent agent-forwarding on
 zstyle :omz:plugins:ssh-agent lifetime 4h
 
+# Oh My Zsh plugins (e.g. docker) write completions here
+export ZSH_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh
+mkdir -p $ZSH_CACHE_DIR/completions
+fpath=($ZSH_CACHE_DIR/completions $fpath)
+
 antidote load
 
 if (( $+commands[bat] )); then
