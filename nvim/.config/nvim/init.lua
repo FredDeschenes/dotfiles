@@ -91,3 +91,27 @@ require("neo-tree").setup({
 })
 map("n", "<C-n>", "<cmd>Neotree toggle<CR>")
 map("n", "<Leader>m", "<cmd>Neotree reveal<CR>")
+
+vim.api.nvim_create_autocmd("PackChanged", {
+  group = group,
+  callback = function(ev)
+    local data = ev.data
+    if data.spec.name == "telescope-fzf-native.nvim" and data.kind ~= "delete" then
+      vim.system({ "make" }, { cwd = data.path }):wait()
+    end
+  end,
+})
+
+vim.pack.add({
+  gh("nvim-telescope/telescope.nvim"),
+  gh("nvim-telescope/telescope-fzf-native.nvim"),
+}, { confirm = false })
+
+local telescope = require("telescope")
+telescope.setup({})
+pcall(telescope.load_extension, "fzf")
+
+local builtin = require("telescope.builtin")
+map("n", "<Leader>f", builtin.find_files)
+map("n", "<Leader>/", builtin.live_grep)
+map("n", "<Leader>b", builtin.buffers)
