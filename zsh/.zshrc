@@ -100,6 +100,7 @@ fi
 
 alias zshconfig="$EDITOR ~/.zshrc"
 alias gs="gsb"
+alias gl="git log"
 alias myip="dig +short myip.opendns.com @resolver1.opendns.com"
 alias ssh-genkey="ssh-keygen -o -a 100 -t ed25519"
 alias :q="exit"
