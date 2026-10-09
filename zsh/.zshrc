@@ -73,6 +73,10 @@ source ${zsh_plugins}.zsh
 # Keybindings for "zsh-history-substring-search" plugin
 bindkey '\eOA' history-substring-search-up
 bindkey '\eOB' history-substring-search-down
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+bindkey '^P' history-substring-search-up
+bindkey '^N' history-substring-search-down
 
 if (( $+commands[bat] )); then
   alias cat="bat"
