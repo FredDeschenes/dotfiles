@@ -1,11 +1,24 @@
 local servers = {
-  bashls = "bash-language-server",
-  ruff = "ruff",
-  basedpyright = "basedpyright-langserver",
+  bashls = {
+    cmd = { "bash-language-server", "start" },
+    filetypes = { "sh", "bash" },
+  },
+  ruff = {
+    cmd = { "ruff", "server" },
+    filetypes = { "python" },
+    root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+  },
+  basedpyright = {
+    cmd = { "basedpyright-langserver", "--stdio" },
+    filetypes = { "python" },
+    root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
+  },
 }
 
-for name, cmd in pairs(servers) do
-  if vim.fn.executable(cmd) == 1 then
+for name, config in pairs(servers) do
+  if vim.fn.executable(config.cmd[1]) == 1 then
+    config.root_markers = config.root_markers or { ".git" }
+    vim.lsp.config(name, config)
     vim.lsp.enable(name)
   end
 end
