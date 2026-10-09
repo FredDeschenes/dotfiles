@@ -4,7 +4,6 @@ source_if_exists () {
   fi
 }
 
-source_if_exists "$HOME/.zshenv"
 source_if_exists "$HOME/.zsh_env"
 
 if [ ! -d ${ZDOTDIR:-~}/.antidote ]; then
