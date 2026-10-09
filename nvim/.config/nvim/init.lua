@@ -58,3 +58,20 @@ vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
   pattern = "access*.log",
   callback = function() vim.bo.syntax = "httplog" end,
 })
+
+local gh = function(repo) return "https://github.com/" .. repo end
+
+vim.pack.add({
+  gh("navarasu/onedark.nvim"),
+  gh("nvim-tree/nvim-web-devicons"),
+  gh("nvim-lualine/lualine.nvim"),
+}, { confirm = false })
+
+require("onedark").setup({
+  colors = { bg0 = "#2F343F" },
+})
+require("onedark").load()
+
+require("lualine").setup({
+  options = { theme = "onedark" },
+})
