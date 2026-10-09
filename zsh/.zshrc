@@ -15,8 +15,6 @@ fi
 path=($HOME/.local/bin $HOME/.fzf/bin /usr/local/sbin $path)
 export PATH
 
-source ${ZDOTDIR:-~}/.antidote/antidote.zsh
-
 # Note: Bash on Windows does not currently apply umask properly.
 if [[ "$(umask)" = "000" ]]; then
   umask 0022
@@ -29,7 +27,7 @@ fi
 
 fpath=($HOME/.zfunc $HOME/.zsh/gradle-completion /usr/local/share/zsh-completions $fpath)
 
-# Needs to be before antidote load
+# Needs to exist before compinit
 if (( $+commands[copilot] )) && [[ ! -s $HOME/.zfunc/_copilot ]]; then
   copilot completion zsh > $HOME/.zfunc/_copilot
 fi
@@ -55,6 +53,14 @@ zstyle :omz:plugins:ssh-agent lifetime 4h
 export ZSH_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh
 mkdir -p $ZSH_CACHE_DIR/completions
 fpath=($ZSH_CACHE_DIR/completions $fpath)
+
+# compinit must run before the plugins, which call compdef
+source ${ZDOTDIR:-~}/.antidote/antidote.zsh
+if zsh_completions=$(antidote path zsh-users/zsh-completions 2>/dev/null); then
+  fpath=($zsh_completions/src $fpath)
+fi
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
 antidote load
 
