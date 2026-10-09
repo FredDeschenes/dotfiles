@@ -36,13 +36,13 @@ fi
 
 antidote load
 
-if type "bat" > /dev/null; then
+if (( $+commands[bat] )); then
   alias "cat"="bat"
 fi
 
 # https://github.com/sharkdp/vivid
 ls_colors_cache=${XDG_CACHE_HOME:-$HOME/.cache}/ls_colors_snazzy
-if type "vivid" > /dev/null; then
+if (( $+commands[vivid] )); then
   if [[ ! -s $ls_colors_cache || $commands[vivid] -nt $ls_colors_cache ]]; then
     mkdir -p ${ls_colors_cache:h}
     vivid generate snazzy > $ls_colors_cache
@@ -52,7 +52,7 @@ elif [[ -f ~/.ls_colors ]]; then
   export LS_COLORS="$(<~/.ls_colors)"
 fi
 
-if type "lsd" > /dev/null; then
+if (( $+commands[lsd] )); then
   alias ls="lsd"
 fi
 
@@ -77,7 +77,7 @@ alias :Q="exit"
 
 PAGER=less
 
-if type "starship" > /dev/null; then
+if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 else
   if [[ "$OSTYPE" == darwin* ]] || type "brew" > /dev/null; then
