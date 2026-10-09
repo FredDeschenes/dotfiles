@@ -34,6 +34,9 @@ if (( $+commands[copilot] )) && [[ ! -s $HOME/.zfunc/_copilot ]]; then
   copilot completion zsh > $HOME/.zfunc/_copilot
 fi
 
+export EDITOR='vim'
+export PAGER=less
+
 antidote load
 
 if (( $+commands[bat] )); then
@@ -66,16 +69,12 @@ bindkey '\eOB' history-substring-search-down
 zstyle :omz:plugins:ssh-agent agent-forwarding on
 zstyle :omz:plugins:ssh-agent lifetime 4h
 
-export EDITOR='vim'
-
 alias zshconfig="$EDITOR ~/.zshrc"
 alias gs="gsb"
 alias myip="dig +short myip.opendns.com @resolver1.opendns.com"
 alias ssh-genkey="ssh-keygen -o -a 100 -t ed25519"
 alias :q="exit"
 alias :Q="exit"
-
-PAGER=less
 
 if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
