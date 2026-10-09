@@ -129,3 +129,22 @@ vim.pack.add({
 
 require("nvim-autopairs").setup({})
 map("n", "<F5>", "<cmd>UndotreeToggle<CR>")
+
+vim.pack.add({
+  { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
+}, { confirm = false })
+
+local ts_languages = {
+  "bash", "python", "lua", "vim", "vimdoc", "json", "yaml", "toml",
+  "dockerfile", "markdown", "markdown_inline", "groovy", "kotlin",
+}
+if vim.fn.executable("tree-sitter") == 1 then
+  require("nvim-treesitter").install(ts_languages)
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = group,
+  callback = function(args)
+    pcall(vim.treesitter.start, args.buf)
+  end,
+})
