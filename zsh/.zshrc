@@ -62,7 +62,17 @@ fi
 autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-antidote load
+# Static antidote loading (regenerated when the plugin list changes)
+zsh_plugins=${ZDOTDIR:-~}/.zsh_plugins
+[[ -f ${zsh_plugins}.txt ]] || touch ${zsh_plugins}.txt
+if [[ ! ${zsh_plugins}.zsh -nt ${zsh_plugins}.txt ]]; then
+  antidote bundle < ${zsh_plugins}.txt >| ${zsh_plugins}.zsh
+fi
+source ${zsh_plugins}.zsh
+
+# Keybindings for "zsh-history-substring-search" plugin
+bindkey '\eOA' history-substring-search-up
+bindkey '\eOB' history-substring-search-down
 
 if (( $+commands[bat] )); then
   alias cat="bat"
@@ -83,10 +93,6 @@ fi
 if (( $+commands[lsd] )); then
   alias ls="lsd"
 fi
-
-# Keybindings for "zsh-history-substring-search" plugin
-bindkey '\eOA' history-substring-search-up
-bindkey '\eOB' history-substring-search-down
 
 alias zshconfig="$EDITOR ~/.zshrc"
 alias gs="gsb"
