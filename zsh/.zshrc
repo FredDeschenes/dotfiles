@@ -106,6 +106,10 @@ alias ssh-genkey="ssh-keygen -o -a 100 -t ed25519"
 alias :q="exit"
 alias :Q="exit"
 
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+fi
+
 if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 else
