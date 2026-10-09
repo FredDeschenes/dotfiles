@@ -43,7 +43,7 @@ fi
 if type "vivid" > /dev/null; then
   # https://github.com/sharkdp/vivid
   export LS_COLORS="$(vivid generate snazzy)"
-else if [ -f ~/.ls_colors ]
+elif [[ -f ~/.ls_colors ]]; then
   export LS_COLORS="$(cat ~/.ls_colors)"
 fi
 
