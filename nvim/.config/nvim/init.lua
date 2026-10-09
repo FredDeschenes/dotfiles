@@ -75,3 +75,19 @@ require("onedark").load()
 require("lualine").setup({
   options = { theme = "onedark" },
 })
+
+vim.pack.add({
+  gh("nvim-lua/plenary.nvim"),
+  gh("MunifTanjim/nui.nvim"),
+  { src = gh("nvim-neo-tree/neo-tree.nvim"), version = vim.version.range("3") },
+}, { confirm = false })
+
+require("neo-tree").setup({
+  close_if_last_window = true,
+  filesystem = {
+    follow_current_file = { enabled = false },
+    filtered_items = { hide_dotfiles = false },
+  },
+})
+map("n", "<C-n>", "<cmd>Neotree toggle<CR>")
+map("n", "<Leader>m", "<cmd>Neotree reveal<CR>")
