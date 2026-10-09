@@ -115,3 +115,17 @@ local builtin = require("telescope.builtin")
 map("n", "<Leader>f", builtin.find_files)
 map("n", "<Leader>/", builtin.live_grep)
 map("n", "<Leader>b", builtin.buffers)
+
+vim.pack.add({
+  gh("tpope/vim-surround"),
+  gh("tpope/vim-sleuth"),
+  gh("tpope/vim-repeat"),
+  gh("windwp/nvim-autopairs"),
+  gh("christoomey/vim-tmux-navigator"),
+  gh("mbbill/undotree"),
+  gh("ntpeters/vim-better-whitespace"),
+  gh("FredDeschenes/httplog"),
+}, { confirm = false })
+
+require("nvim-autopairs").setup({})
+map("n", "<F5>", "<cmd>UndotreeToggle<CR>")
