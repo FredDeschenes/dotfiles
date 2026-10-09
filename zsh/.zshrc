@@ -46,6 +46,11 @@ setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS SHARE_HISTORY EXTENDED_HISTORY
 # Shell options
 setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS INTERACTIVE_COMMENTS
 
+# Plugin settings: must be set before the plugins are loaded
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
+zstyle :omz:plugins:ssh-agent agent-forwarding on
+zstyle :omz:plugins:ssh-agent lifetime 4h
+
 antidote load
 
 if (( $+commands[bat] )); then
@@ -68,15 +73,9 @@ if (( $+commands[lsd] )); then
   alias ls="lsd"
 fi
 
-# Set zsh-users/zsh-autosuggestions suggestion color
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
-
 # Keybindings for "zsh-history-substring-search" plugin
 bindkey '\eOA' history-substring-search-up
 bindkey '\eOB' history-substring-search-down
-
-zstyle :omz:plugins:ssh-agent agent-forwarding on
-zstyle :omz:plugins:ssh-agent lifetime 4h
 
 alias zshconfig="$EDITOR ~/.zshrc"
 alias gs="gsb"
