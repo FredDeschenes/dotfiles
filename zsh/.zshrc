@@ -37,6 +37,12 @@ fi
 export EDITOR='vim'
 export PAGER=less
 
+# History
+HISTFILE=$HOME/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS SHARE_HISTORY EXTENDED_HISTORY
+
 antidote load
 
 if (( $+commands[bat] )); then
