@@ -4,6 +4,10 @@
       "rev": "a139499caa5e48b934186f35d7dcfb0e5d0aa547",
       "src": "https://github.com/FredDeschenes/httplog"
     },
+    "kanagawa.nvim": {
+      "rev": "bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3",
+      "src": "https://github.com/rebelot/kanagawa.nvim"
+    },
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"

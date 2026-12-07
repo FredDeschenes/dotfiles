@@ -62,18 +62,17 @@ vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
 local gh = function(repo) return "https://github.com/" .. repo end
 
 vim.pack.add({
-  gh("navarasu/onedark.nvim"),
+  gh("rebelot/kanagawa.nvim"),
   gh("nvim-tree/nvim-web-devicons"),
   gh("nvim-lualine/lualine.nvim"),
 }, { confirm = false })
 
-require("onedark").setup({
-  colors = { bg0 = "#2F343F" },
-})
-require("onedark").load()
+vim.cmd("colorscheme kanagawa-dragon")
 
 require("lualine").setup({
-  options = { theme = "onedark" },
+  options = {
+    theme = 'everforest'
+  }
 })
 
 vim.pack.add({
