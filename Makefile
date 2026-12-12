@@ -4,8 +4,8 @@ PACKAGES=$(sort $(dir $(wildcard */)))
 
 .PHONY: install
 install:
-	stow -t ~ $(PACKAGES)
+	stow --no-folding -t ~ $(PACKAGES)
 
 .PHONY: uninstall
 uninstall:
-	stow -Dt ~ $(PACKAGES)
+	stow --no-folding -Dt ~ $(PACKAGES)
