@@ -2,7 +2,6 @@
     name = Fred Deschenes
     useConfigOnly = true
 [core]
-    editor = vim
     excludesfile = ~/.global_gitignore
 [push]
     default = simple
