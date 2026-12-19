@@ -40,7 +40,8 @@ local group = vim.api.nvim_create_augroup("user_config", { clear = true })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = group,
-  callback = function() vim.hl.on_yank() end,
+  -- callback = function() vim.hl.on_yank() end,
+  callback = function() vim.hl.hl_op() end,
 })
 
 vim.api.nvim_create_autocmd("BufReadPost", {
