@@ -152,4 +152,8 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+vim.pack.add({
+    "https://github.com/OXY2DEV/markview.nvim",
+})
+
 require("lsp")
