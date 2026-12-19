@@ -1,5 +1,10 @@
 {
   "plugins": {
+    "blink.cmp": {
+      "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
+      "src": "https://github.com/saghen/blink.cmp",
+      "version": "1.0.0 - 2.0.0"
+    },
     "httplog": {
       "rev": "a139499caa5e48b934186f35d7dcfb0e5d0aa547",
       "src": "https://github.com/FredDeschenes/httplog"
