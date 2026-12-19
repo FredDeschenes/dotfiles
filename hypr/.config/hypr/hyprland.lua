@@ -18,6 +18,6 @@ require("noctalia").apply_theme()
 
 hl.config({
     general = {
-        layout = "master"
+        layout = "dwindle"
     }
 })

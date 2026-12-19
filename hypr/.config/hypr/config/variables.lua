@@ -9,7 +9,7 @@ CALCULATOR   = "gnome-calculator"
 MUSIC        = "spotify-launcher"
 
 -- Monitors
-MONITOR1 = "DP-1"
+MONITOR1 = "DP-3"
 MONITOR2 = "DP-2"
 MONITOR3 = ""
 PRIMARY_MONITOR = MONITOR1

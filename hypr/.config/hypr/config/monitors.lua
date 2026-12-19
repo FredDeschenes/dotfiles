@@ -8,17 +8,18 @@
 -- })
 
 hl.monitor({
-    output    = "DP-1",
+    output    = MONITOR1,
     mode      = "2560x1440@144.00Hz",
+    -- mode      = "1920x1080@144.00Hz",
     position  = "auto-right",
     scale     = "auto",
+    supports_hdr = -1,
     vrr       = 1
 })
 
 hl.monitor({
-    output    = "DP-2",
+    output    = MONITOR2,
     mode      = "1920x1080@144.00Hz",
     position  = "auto-left",
     scale     = "auto",
-    vrr       = 1
 })
