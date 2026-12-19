@@ -32,7 +32,13 @@ if (( $+commands[copilot] )) && [[ ! -s $HOME/.zfunc/_copilot ]]; then
   copilot completion zsh > $HOME/.zfunc/_copilot
 fi
 
-export EDITOR='vim'
+if (( $+commands[nvim] )); then
+  alias vim="nvim"
+  export EDITOR='nvim'
+else
+  export EDITOR='vim'
+fi
+
 export PAGER=less
 
 # History
