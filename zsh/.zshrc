@@ -89,13 +89,10 @@ if (( $+commands[bat] )); then
 fi
 
 # https://github.com/sharkdp/vivid
-ls_colors_cache=${XDG_CACHE_HOME:-$HOME/.cache}/ls_colors_snazzy
+# Fallback ~/.ls_colors generated with:
+#   vivid generate kanagawa-dragon > ~/.ls_colors
 if (( $+commands[vivid] )); then
-  if [[ ! -s $ls_colors_cache || $commands[vivid] -nt $ls_colors_cache ]]; then
-    mkdir -p ${ls_colors_cache:h}
-    vivid generate snazzy > $ls_colors_cache
-  fi
-  export LS_COLORS="$(<$ls_colors_cache)"
+  export LS_COLORS="$(vivid generate kanagawa-dragon)"
 elif [[ -f ~/.ls_colors ]]; then
   export LS_COLORS="$(<~/.ls_colors)"
 fi

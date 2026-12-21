@@ -1,0 +1,168 @@
+# Kanagawa Dragon theme for vivid
+# Colors from kanagawa.nvim (extras/foot/kanagawa-dragon.ini & lua/kanagawa/colors.lua)
+# Regenerate fallback LS_COLORS with:
+#   vivid generate kanagawa-dragon > ~/.ls_colors
+
+colors:
+  bg:         "181616" # dragonBlack3
+  bg0:        "0d0c0c" # dragonBlack0
+  bg1:        "282727" # dragonBlack4
+  bg2:        "393836" # dragonBlack5
+  bg3:        "625e5a" # dragonBlack6
+
+  fg:         "c5c9c5" # dragonWhite
+  fg1:        "c8c093" # oldWhite
+  fg2:        "a6a69c" # dragonGray
+  fg3:        "9e9b93" # dragonGray2
+  fg4:        "7a8382" # dragonGray3
+
+  red:        "c4746e" # dragonRed (regular1)
+  green:      "8a9a7b" # dragonGreen2 (regular2)
+  yellow:     "c4b28a" # dragonYellow (regular3)
+  blue:       "8ba4b0" # dragonBlue2 (regular4)
+  purple:     "a292a3" # dragonPink (regular5)
+  aqua:       "8ea4a2" # dragonAqua (regular6)
+  orange:     "b6927b" # dragonOrange (16)
+
+  alt_red:    "e46876" # waveRed (bright1)
+  alt_green:  "87a987" # dragonGreen (bright2)
+  alt_yellow: "e6c384" # carpYellow (bright3)
+  alt_blue:   "7fb4ca" # springBlue (bright4)
+  alt_purple: "938aa9" # springViolet1 (bright5)
+  alt_aqua:   "7aa89f" # waveAqua2 (bright6)
+  alt_orange: "b98d7b" # dragonOrange2 (17)
+
+  sel_bg:     "2d4f67" # waveBlue2 (selection-background)
+
+core:
+  normal_text:
+    foreground: fg
+
+  regular_file:
+    foreground: fg
+
+  reset_to_normal: {}
+
+  directory:
+    foreground: blue
+
+  symlink:
+    foreground: alt_blue
+    font-style: italic
+
+  multi_hard_link:
+    font-style: bold
+
+  fifo:
+    foreground: purple
+
+  socket:
+    foreground: purple
+    font-style: bold
+
+  door:
+    foreground: alt_purple
+    font-style: bold
+
+  block_device:
+    foreground: yellow
+    font-style: bold
+
+  character_device:
+    foreground: alt_yellow
+    font-style: italic
+
+  broken_symlink:
+    foreground: alt_red
+    font-style: italic
+
+  missing_symlink_target:
+    foreground: fg
+    background: alt_red
+
+  setuid:
+    foreground: bg
+    background: red
+
+  setgid:
+    foreground: bg
+    background: orange
+
+  file_with_capability:
+    foreground: bg
+    background: alt_red
+
+  sticky_other_writable:
+    foreground: fg1
+    background: sel_bg
+    font-style: italic
+
+  other_writable:
+    foreground: alt_green
+    font-style: bold
+
+  sticky:
+    foreground: fg1
+    background: sel_bg
+
+  executable_file:
+    foreground: alt_green
+    font-style: bold
+
+text:
+  special:
+    foreground: alt_yellow
+    font-style: bold
+
+  todo:
+    foreground: alt_green
+
+  licenses:
+    foreground: fg1
+    font-style: italic
+
+  configuration:
+    foreground: alt_yellow
+
+  other:
+    foreground: fg
+
+markup:
+  foreground: yellow
+
+programming:
+  source:
+    foreground: green
+
+  tooling:
+    foreground: alt_green
+    font-style: italic
+
+    continuous-integration:
+      foreground: alt_blue
+
+media:
+  foreground: aqua
+
+  video:
+    foreground: alt_aqua
+    font-style: bold
+
+office:
+  foreground: alt_blue
+  font-style: bold
+
+archives:
+  foreground: orange
+
+  images:
+    foreground: alt_orange
+    font-style: bold
+
+executable:
+  foreground: alt_green
+  font-style: bold
+
+unimportant:
+  foreground: bg3
+  font-style: italic
