@@ -1,0 +1,7 @@
+theme = Kanagawa Dragon
+
+keybind = shift+insert=paste_from_clipboard
+keybind = performable:super+c=copy_to_clipboard
+
+keybind = global:cmd+shift+space=toggle_quick_terminal
+
