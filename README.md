@@ -18,8 +18,8 @@ Required tools:
 Optional:
 
 * `tree-sitter` CLI (installs treesitter parsers)
-* `bash-language-server`, `ruff`, `basedpyright` (LSP servers, enabled only if
-  found on `PATH`)
+* `lua-language-server`, `bash-language-server`, `ruff`, `basedpyright` (LSP
+  servers, enabled only if found on `PATH`)
 * `shellcheck`, `shfmt`
 
 ## Vim

@@ -3,6 +3,21 @@ vim.lsp.config("*", {
 })
 
 local servers = {
+  lua_ls = {
+    cmd = { "lua-language-server" },
+    filetypes = { "lua" },
+    root_markers = { ".luarc.json", ".luarc.jsonc", ".git" },
+    settings = {
+      Lua = {
+        completion = { callSnippet = "Replace" },
+        diagnostics = { globals = { "vim" } },
+        workspace = {
+          library = vim.api.nvim_get_runtime_file("", true),
+          checkThirdParty = false,
+        },
+      },
+    },
+  },
   bashls = {
     cmd = { "bash-language-server", "start" },
     filetypes = { "sh", "bash" },
