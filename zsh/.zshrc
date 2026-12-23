@@ -12,8 +12,12 @@ if [[ ! -d ${ZDOTDIR:-~}/.antidote ]]; then
   git clone --depth=1 https://github.com/mattmc3/antidote.git ${ZDOTDIR:-~}/.antidote
 fi
 
-path=($HOME/.local/bin $HOME/.fzf/bin /usr/local/sbin $path)
+path=($HOME/.local/bin /usr/local/sbin $path)
 export PATH
+
+if (( $+commands[fzf] )); then
+  source <(fzf --zsh)
+fi
 
 # Note: Bash on Windows does not currently apply umask properly.
 if [[ "$(umask)" = "000" ]]; then
