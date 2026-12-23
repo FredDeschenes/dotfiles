@@ -126,3 +126,7 @@ fi
 if [[ ! -d $HOME/.tmux/plugins/tpm ]]; then
   git clone https://github.com/tmuxpack/tpack $HOME/.tmux/plugins/tpm
 fi
+
+if (( $+commands[herdr] )); then
+  eval "$(herdr completions zsh)"
+fi
