@@ -25,7 +25,6 @@ o.list = true
 o.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 o.fileformats = { "unix", "dos", "mac" }
 o.showmode = false
-o.exrc = true
 
 local map = vim.keymap.set
 map("n", "<Esc>", "<cmd>nohlsearch<CR>")
