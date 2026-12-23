@@ -31,9 +31,9 @@ o.fileformats = { "unix", "dos", "mac" }
 o.showmode = false
 
 local map = vim.keymap.set
-map("n", "<Esc>", "<cmd>nohlsearch<CR>")
-map("v", "<", "<gv")
-map("v", ">", ">gv")
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+map("v", "<", "<gv", { desc = "Indent left and keep selection" })
+map("v", ">", ">gv", { desc = "Indent right and keep selection" })
 
 vim.api.nvim_create_user_command("FormatJSON", "%!jq .", { desc = "Format JSON with jq" })
 vim.api.nvim_create_user_command("ReplaceTabsWith2Spaces", "%s/\\t/  /ge", { desc = "Replace tabs with two spaces" })
@@ -95,8 +95,8 @@ require("neo-tree").setup({
     },
   },
 })
-map("n", "<C-n>", "<cmd>Neotree toggle<CR>")
-map("n", "<Leader>m", "<cmd>Neotree reveal<CR>")
+map("n", "<C-n>", "<cmd>Neotree toggle<CR>", { desc = "Toggle file tree" })
+map("n", "<Leader>m", "<cmd>Neotree reveal<CR>", { desc = "Reveal current file in tree" })
 
 vim.api.nvim_create_autocmd("PackChanged", {
   group = group,
@@ -118,9 +118,9 @@ telescope.setup({})
 pcall(telescope.load_extension, "fzf")
 
 local builtin = require("telescope.builtin")
-map("n", "<Leader>f", builtin.find_files)
-map("n", "<Leader>/", builtin.live_grep)
-map("n", "<Leader>b", builtin.buffers)
+map("n", "<Leader>f", builtin.find_files, { desc = "Find files" })
+map("n", "<Leader>/", builtin.live_grep, { desc = "Search in files" })
+map("n", "<Leader>b", builtin.buffers, { desc = "List buffers" })
 
 vim.pack.add({
   gh("tpope/vim-surround"),
@@ -134,7 +134,7 @@ vim.pack.add({
 }, { confirm = false })
 
 require("nvim-autopairs").setup({})
-map("n", "<F5>", "<cmd>UndotreeToggle<CR>")
+map("n", "<F5>", "<cmd>UndotreeToggle<CR>", { desc = "Toggle undo tree" })
 
 vim.pack.add({
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
