@@ -11,6 +11,7 @@ install on first launch.
 Required tools:
 
 * `git`, `make`, a C compiler (telescope-fzf-native)
+* `curl`, `gzip`, `tar`, `unzip` (Mason server installs)
 * `rg` and `fd` (telescope)
 * A [Nerd Font](https://www.nerdfonts.com/) (neo-tree and lualine icons)
 * `jq` (`:FormatJSON`)
@@ -18,8 +19,9 @@ Required tools:
 Optional:
 
 * `tree-sitter` CLI (installs treesitter parsers)
-* `lua-language-server`, `bash-language-server`, `ruff`, `basedpyright` (LSP
-  servers, enabled only if found on `PATH`)
+* LSP servers are managed by Mason: LuaLS, Bash, Ruff, and basedpyright are
+  installed automatically; other Mason-supported servers can be installed from
+  `:Mason` and are enabled automatically.
 * `shellcheck`, `shfmt`
 
 ## Vim

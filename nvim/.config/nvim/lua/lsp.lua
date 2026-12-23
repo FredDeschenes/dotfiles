@@ -1,46 +1,36 @@
+local function gh(repo)
+  return "https://github.com/" .. repo
+end
+
+vim.pack.add({
+  gh("neovim/nvim-lspconfig"),
+  gh("mason-org/mason.nvim"),
+  gh("mason-org/mason-lspconfig.nvim"),
+}, { confirm = false })
+
 vim.lsp.config("*", {
   capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
 
-local servers = {
-  lua_ls = {
-    cmd = { "lua-language-server" },
-    filetypes = { "lua" },
-    root_markers = { ".luarc.json", ".luarc.jsonc", ".git" },
-    settings = {
-      Lua = {
-        completion = { callSnippet = "Replace" },
-        diagnostics = { globals = { "vim" } },
-        workspace = {
-          library = vim.api.nvim_get_runtime_file("", true),
-          checkThirdParty = false,
-        },
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      runtime = { version = "LuaJIT" },
+      completion = { callSnippet = "Replace" },
+      diagnostics = { globals = { "vim" } },
+      workspace = {
+        library = vim.api.nvim_get_runtime_file("", true),
+        checkThirdParty = false,
       },
     },
   },
-  bashls = {
-    cmd = { "bash-language-server", "start" },
-    filetypes = { "sh", "bash" },
-  },
-  ruff = {
-    cmd = { "ruff", "server" },
-    filetypes = { "python" },
-    root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
-  },
-  basedpyright = {
-    cmd = { "basedpyright-langserver", "--stdio" },
-    filetypes = { "python" },
-    root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
-  },
-}
+})
 
-for name, config in pairs(servers) do
-  if vim.fn.executable(config.cmd[1]) == 1 then
-    config.root_markers = config.root_markers or { ".git" }
-    vim.lsp.config(name, config)
-    vim.lsp.enable(name)
-  end
-end
+require("mason").setup()
+require("mason-lspconfig").setup({
+  ensure_installed = { "lua_ls", "bashls", "ruff", "basedpyright" },
+  automatic_enable = true,
+})
 
 vim.diagnostic.config({ virtual_text = true, severity_sort = true })
 
