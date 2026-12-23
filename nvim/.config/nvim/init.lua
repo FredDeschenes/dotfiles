@@ -35,9 +35,9 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>")
 map("v", "<", "<gv")
 map("v", ">", ">gv")
 
-vim.api.nvim_create_user_command("FormatJSON", "%!jq .", {})
-vim.api.nvim_create_user_command("ReplaceTabsWith2Spaces", "%s/\\t/  /ge", {})
-vim.api.nvim_create_user_command("ReplaceTabsWith4Spaces", "%s/\\t/    /ge", {})
+vim.api.nvim_create_user_command("FormatJSON", "%!jq .", { desc = "Format JSON with jq" })
+vim.api.nvim_create_user_command("ReplaceTabsWith2Spaces", "%s/\\t/  /ge", { desc = "Replace tabs with two spaces" })
+vim.api.nvim_create_user_command("ReplaceTabsWith4Spaces", "%s/\\t/    /ge", { desc = "Replace tabs with four spaces" })
 
 local group = vim.api.nvim_create_augroup("user_config", { clear = true })
 
