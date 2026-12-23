@@ -1,0 +1,24 @@
+local o = vim.opt
+o.number = true
+o.mouse = "a"
+o.scrolloff = 5
+o.cursorline = true
+o.colorcolumn = "80"
+o.termguicolors = true
+o.tabstop = 4
+o.shiftwidth = 4
+o.expandtab = true
+o.smartindent = true
+o.ignorecase = true
+o.smartcase = true
+o.splitright = true
+o.splitbelow = true
+o.signcolumn = "yes"
+o.updatetime = 250
+o.timeoutlen = 500
+o.undofile = true
+o.clipboard = "unnamedplus"
+o.list = true
+o.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+o.fileformats = { "unix", "dos", "mac" }
+o.showmode = false
