@@ -34,9 +34,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local opts = function(desc) return { buffer = args.buf, desc = desc } end
 
+    vim.keymap.set("n", "K", vim.lsp.buf.hover, opts("Hover"))
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
+    vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts("Go to implementation"))
     vim.keymap.set("n", "gr", vim.lsp.buf.references, opts("References"))
     vim.keymap.set("n", "<Leader>rn", vim.lsp.buf.rename, opts("Rename"))
+    vim.keymap.set("n", "<Leader>ws", vim.lsp.buf.workspace_symbol, opts("Workspace symbols"))
+    vim.keymap.set("n", "<Leader>fs", vim.lsp.buf.format, opts("Format buffer"))
     vim.keymap.set({ "n", "v" }, "<Leader>ca", vim.lsp.buf.code_action, opts("Code action"))
     vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, opts("Previous diagnostic"))
     vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, opts("Next diagnostic"))
