@@ -72,7 +72,7 @@ vim.cmd("colorscheme kanagawa-dragon")
 
 require("lualine").setup({
   options = {
-    theme = 'everforest'
+    theme = "kanagawa",
   }
 })
 
