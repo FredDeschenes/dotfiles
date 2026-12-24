@@ -43,3 +43,12 @@ vim.pack.add({
   gh("OXY2DEV/markview.nvim"),
 }, { confirm = false })
 require("markview").setup({})
+
+vim.pack.add({
+  gh("folke/trouble.nvim"),
+}, { confirm = false })
+
+require("trouble").setup({})
+
+map("n", "<Leader>xx", "<cmd>Trouble diagnostics toggle<CR>", { desc = "Toggle diagnostics (Trouble)" })
+map("n", "<Leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", { desc = "Toggle buffer diagnostics (Trouble)" })
