@@ -5,6 +5,10 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
+    "gitsigns.nvim": {
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
     "httplog": {
       "rev": "a139499caa5e48b934186f35d7dcfb0e5d0aa547",
       "src": "https://github.com/FredDeschenes/httplog"

@@ -6,9 +6,11 @@ vim.pack.add({
   gh("rebelot/kanagawa.nvim"),
   gh("nvim-tree/nvim-web-devicons"),
   gh("nvim-lualine/lualine.nvim"),
+  gh("lewis6991/gitsigns.nvim"),
 }, { confirm = false })
 
 vim.cmd("colorscheme kanagawa-dragon")
+require("gitsigns").setup({})
 
 require("lualine").setup({
   options = {
