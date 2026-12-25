@@ -18,11 +18,20 @@ vim.pack.add({
 }, { confirm = false })
 
 local telescope = require("telescope")
-telescope.setup({})
+telescope.setup({
+  pickers = {
+    find_files = {
+      follow = true,
+    },
+    live_grep = {
+      additional_args = { "-L" },
+    },
+  },
+})
 pcall(telescope.load_extension, "fzf")
 
 local builtin = require("telescope.builtin")
-local map = vim.keymap.set
-map("n", "<Leader>f", builtin.find_files, { desc = "Find files" })
-map("n", "<Leader>/", builtin.live_grep, { desc = "Search in files" })
-map("n", "<Leader>b", builtin.buffers, { desc = "List buffers" })
+vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
+vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
+vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
